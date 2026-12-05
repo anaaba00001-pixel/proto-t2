@@ -19,6 +19,7 @@ type SkyDiveProps = {
 };
 
 export default function Scene({ sentence, flavor }: SkyDiveProps) {
+    const narrow = useMediaQuery("(max-width: 767px) and (orientation: portrait)", false);
     const groupRef = useRef<THREE.Group>(null);
     const canRef = useRef<THREE.Group>(null);
     const cloud1Ref = useRef<THREE.Group>(null);
@@ -135,7 +136,7 @@ export default function Scene({ sentence, flavor }: SkyDiveProps) {
     return (
         <group ref={groupRef}>
             {/* Can */}
-            <group rotation={[0, 0, 0.5]}>
+            <group scale={narrow ? 0.68 : 1} rotation={[0, 0, 0.5]}>
                 <FloatingCan
                     ref={canRef}
                     flavor={flavor}

@@ -20,3 +20,53 @@
 }
 .carousel .text-area { text-shadow: 0 1px 4px #00343b80; }
 :is(a,button):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+@media (max-width:767px), (max-height:500px) {
+  html { overflow-x:clip }
+  body > header { position:absolute; inset:0 0 auto; margin:0; padding: max(12px,env(safe-area-inset-top)) 0 0; z-index:40 }
+  body > header a { font-size:1.25rem; height:auto; min-height:44px }
+  section.hero:first-child { padding-top:0 }
+  .hero > div > .grid { width:100%; grid-template-columns:minmax(0,1fr) }
+  .hero .h-screen { height:auto; min-height:100svh; padding-block:64px 32px }
+  .hero .grid.text-center { width:100%; gap:clamp(9px,1.7svh,18px) }
+  .hero .mobile-pack { width:100%; height:min(31svh,75vw,295px) }
+  .hero .hero-header { font-size:clamp(40px,12vw,72px)!important; white-space:nowrap }
+  .hero .hero-header-word { display:inline-block!important; margin-inline:0.06em!important }
+  .hero .hero-subheading { margin:0; font-size:clamp(23px,6.5vw,34px); line-height:1.4 }
+  .hero .hero-body,.hero .text-side-body,.alternating-section p { font-size:clamp(17px,4.5vw,21px);line-height:1.75!important }
+  .hero .hero-button { margin-top:8px; width:min(100%,285px);font-size:1.15rem;padding:13px 16px }
+  .hero .text-side { align-content:center; text-align:center;gap:24px;grid-template-columns:minmax(0,1fr) }
+  .hero .text-side > :first-child {display:block;height:min(39svh,88vw)}
+  .hero .text-side-body {margin-inline:auto}
+  .text-side-heading,.carousel h2,.alternating-section h2 {font-size:clamp(31px,9vw,48px);line-height:1.35}
+  section.carousel {height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;gap:4svh;padding:28px 12px}
+  .carousel > .grid {grid-template-columns:46px minmax(0,1fr) 46px;justify-items:center;width:min(100%,530px);margin:auto}
+  .carousel button {width:46px;height:46px;padding:10px;touch-action:manipulation}
+  .carousel .aspect-square {width:100%;height:min(46svh,90vw);min-height:0;aspect-ratio:auto}
+  .carousel .text-wrapper {font-size:clamp(26px,7vw,36px);line-height:1.4}
+  .carousel .text-area a {display:inline-grid;align-items:center;min-height:44px;font-size:clamp(17px,4.6vw,22px)}
+  .alternating-text-container > div > div {width:100%}
+  .alternating-section {grid-template-columns:minmax(0,1fr);align-items:end;padding-bottom:6svh}
+  .alternating-section > div {grid-column:1;width:min(100%,480px);background:#ffffffda;text-align:center}
+  .alternating-section .mt-4 {margin-top:8px}
+  main section.min-h-screen {min-height:78svh;padding:36px 12px}
+  body > footer > div {align-items:center;gap:20px;padding:24px 16px max(24px,env(safe-area-inset-bottom))}
+  body > footer a:first-child {font-size:1.4rem}
+  body > footer .circle-text {position:static;transform:none;width:80px;height:80px;font-size:1rem}
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .hero .grid.text-center,.hero .text-side {grid-template-columns:1fr 1.4fr;align-items:center;gap:6px}
+  .hero .mobile-pack {grid-row:span 4;height:60svh}
+  .hero .hero-header {font-size:40px!important}
+  .hero .hero-subheading {font-size:22px}
+  .hero .hero-body,.hero .text-side-body,.alternating-section p {font-size:16px}
+  .hero .text-side > :first-child {height:56svh}
+  .text-side-heading,.carousel h2,.alternating-section h2 {font-size:28px}
+  section.carousel {padding:12px;gap:4px}
+  .carousel .text-wrapper {font-size:24px}
+  .carousel .text-area a {font-size:17px}
+  .alternating-section {padding-bottom:8px}
+  .alternating-section > div {padding:10px;width:min(96%,640px)}
+  main section.min-h-screen h2 {font-size:22svh!important}
+  main section.min-h-screen h2 div {font-size:12svh!important}
+}

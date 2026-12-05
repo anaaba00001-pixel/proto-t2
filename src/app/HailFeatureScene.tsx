@@ -16,7 +16,7 @@ type Props = object;
 
 export default function Scene({ }: Props) {
     const canRef = useRef<Group>(null);
-    const isDesktop = useMediaQuery("(min-width: 768px)", true);
+    const isDesktop = useMediaQuery("(min-width: 768px) and (min-height: 501px)", true);
 
     const bgColors = ["#E4F3F1", "#B7E3E1", "#F4F4F4"];
 
@@ -70,6 +70,8 @@ export default function Scene({ }: Props) {
     return (
         <group
             ref={canRef}
+            scale={isDesktop ? 1 : 0.66}
+            position-y={isDesktop ? 0 : 0.48}
             position-x={isDesktop ? 1 : 0}
             rotation-y={isDesktop ? -0.3 : 0}
         >

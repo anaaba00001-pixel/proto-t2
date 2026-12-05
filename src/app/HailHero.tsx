@@ -33,7 +33,7 @@ export type HeroProps = SliceComponentProps<Content.HeroSlice>;
  */
 const Hero = ({ slice }: HeroProps): JSX.Element => {
   const ready = useStore((state) => state.ready);
-  const isDesktop = useMediaQuery("(min-width: 768px)", true);
+  const isDesktop = useMediaQuery("(min-width: 768px) and (min-height: 501px)", true);
 
   useGSAP(
     () => {
@@ -123,6 +123,7 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
       <div className="grid">
         <div className="grid h-screen place-items-center">
           <div dir="rtl" className="grid text-center auto-rows-min place-items-center">
+            {!isDesktop && <View className="mobile-pack"><ambientLight intensity={2}/><directionalLight position={[3,4,5]} intensity={2}/><group rotation={[0,-0.24,-0.12]}><SodaCan scale={2.95}/></group></View>}
             <h1 style={{fontSize:"min(18vw, 16vh, 10rem)",lineHeight:1.15}} className="hero-header lg:text-[13rem] text-7xl font-black uppercase leading-[.8] text-[#005461] md:text-[9rem]">
               <TextSplitter
                 text={asText(slice.primary.heading)}
