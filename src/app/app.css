@@ -70,3 +70,18 @@
   main section.min-h-screen h2 {font-size:22svh!important}
   main section.min-h-screen h2 div {font-size:12svh!important}
 }
+
+/* The source logo has transparent margins. Fit its visible mountain inside the badge. */
+.hero .hero-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:.65em; direction:rtl;
+}
+.hero .hero-button::before, body > footer .circle-text::before {
+  content:""; display:block; flex:none; pointer-events:none;
+  width:1.85em; height:1.55em; border-radius:.45em;
+  background:#f4f4f4 url("./hail-mark.webp") center / 108% auto no-repeat;
+}
+body > footer .circle-text {
+  display:block; align-content:center; line-height:1.18;
+}
+body > footer .circle-text::before { margin:0 auto .18em; }
