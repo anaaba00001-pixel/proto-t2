@@ -6,3 +6,17 @@
 
 /* Injects all utility classes (e.g., p-4, text-center) */
 @tailwind utilities;
+
+/* Hail palette. Keep the animated background visible beneath the soft light. */
+.hero {
+  background-image: radial-gradient(ellipse 44vw 48vh at 4% 48vh, #00b7b52e, transparent),
+                    radial-gradient(ellipse 44vw 48vh at 96% 48vh, #00b7b52e, transparent);
+}
+.hero-header-word:first-child { color: #018790; }
+.hero .hero-button { background-color: #005461; color: #fff; box-shadow: 0 6px 22px #00546126; }
+.hero .hero-button:hover { background-color: #006c74; }
+.carousel .background {
+  background-image: radial-gradient(ellipse 48vmin 43vmin at center, #8ef0e5a6, transparent);
+}
+.carousel .text-area { text-shadow: 0 1px 4px #00343b80; }
+:is(a,button):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }

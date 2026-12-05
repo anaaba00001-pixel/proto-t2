@@ -81,10 +81,10 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
 
       scrollTl
         .fromTo("body", {
-          backgroundColor: "#FDE046",
+          backgroundColor: "#F4F4F4",
         },
           {
-            backgroundColor: "#D9F99D",
+            backgroundColor: "#CDECE9",
             overwrite: "auto"
           },
           1,
@@ -123,7 +123,7 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
       <div className="grid">
         <div className="grid h-screen place-items-center">
           <div dir="rtl" className="grid text-center auto-rows-min place-items-center">
-            <h1 style={{fontSize:"min(18vw, 16vh, 10rem)",lineHeight:1.15}} className="hero-header lg:text-[13rem] text-7xl font-black uppercase leading-[.8] text-orange-500 md:text-[9rem]">
+            <h1 style={{fontSize:"min(18vw, 16vh, 10rem)",lineHeight:1.15}} className="hero-header lg:text-[13rem] text-7xl font-black uppercase leading-[.8] text-[#005461] md:text-[9rem]">
               <TextSplitter
                 text={asText(slice.primary.heading)}
                 wordDisplayStyle="block"
@@ -131,11 +131,11 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
               />
             </h1>
 
-            <div className="mt-6 text-3xl font-semibold hero-subheading text-sky-950 lg:text-5xl">
+            <div className="mt-6 text-3xl font-semibold hero-subheading text-[#003F49] lg:text-5xl">
               <PrismicRichText field={slice.primary.subheading} />
             </div>
 
-            <div className="text-xl font-normal hero-body text-sky-950">
+            <div className="text-xl font-normal hero-body text-[#003F49]">
               <PrismicRichText field={slice.primary.body} />
             </div>
 
@@ -150,11 +150,11 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
           {!isDesktop && <View className="h-[35vh] w-full md:hidden"><ambientLight intensity={2}/><directionalLight position={[3,4,5]} intensity={2}/><SodaCan scale={3}/></View>}
 
           <div dir="rtl">
-            <h2 className="text-6xl font-black uppercase text-side-heading text-balance text-sky-950 lg:text-8xl">
+            <h2 className="text-6xl font-black uppercase text-side-heading text-balance text-[#003F49] lg:text-8xl">
               <TextSplitter text={asText(slice.primary.second_heading)} />
             </h2>
 
-            <div className="max-w-xl mt-4 text-xl font-normal text-side-body text-balance text-sky-950">
+            <div className="max-w-xl mt-4 text-xl font-normal text-side-body text-balance text-[#003F49]">
               <PrismicRichText field={slice.primary.second_body} />
             </div>
           </div>

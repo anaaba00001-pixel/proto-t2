@@ -1,5 +1,5 @@
 import { SliceZone } from "@prismicio/react";
-import Alternating from "@/slices/AlternatingText";
+import Alternating from "./HailFeatures";
 import Hero from "./HailHero";
 import Dive from "./HailDive";
 import Carousel from "./HailCarousel";
@@ -11,9 +11,9 @@ export const metadata = {
 };
 
 function Closing(){
- return <section dir="rtl" className="min-h-screen grid place-items-center bg-[#FE6334] text-[#FEE832] text-center">
+ return <section dir="rtl" className="min-h-screen grid place-items-center bg-[#005461] text-[#F4F4F4] text-center">
   <h2 className="font-black" style={{lineHeight:1.25,fontSize:"24vw"}}>
-   دربك<div style={{fontSize:"13vw"}}>يبدأ من</div><a href={destination} aria-label="افتح خريطة مسارات حائل">هنا</a>
+   دربك<div style={{fontSize:"13vw"}}>يبدأ من</div><a className="text-[#69E4DF] hover:text-white" href={destination} aria-label="افتح خريطة مسارات حائل">هنا</a>
   </h2>
  </section>
 }

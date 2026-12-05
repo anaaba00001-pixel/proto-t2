@@ -23,15 +23,15 @@ const FLAVORS: {
   color: string;
   name: string;
 }[] = [
-    { flavor: "blackCherry", color: "#710523", name: "قمم الجبال" },
-    { flavor: "grape", color: "#572981", name: "بطون الأودية" },
-    { flavor: "lemonLime", color: "#164405", name: "الكهوف والصخور" },
+    { flavor: "blackCherry", color: "#005461", name: "قمم الجبال" },
+    { flavor: "grape", color: "#006B70", name: "بطون الأودية" },
+    { flavor: "lemonLime", color: "#124957", name: "الكهوف والصخور" },
     {
       flavor: "strawberryLemonade",
-      color: "#690B3D",
+      color: "#076465",
       name: "رمال النفود",
     },
-    { flavor: "watermelon", color: "#4B7002", name: "المواقع الأثرية" },
+    { flavor: "watermelon", color: "#123F48", name: "المواقع الأثرية" },
   ];
 
 /**
@@ -84,11 +84,11 @@ const Carousel = ({ slice }: CarouselProps): JSX.Element => {
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="carousel relative grid h-screen grid-rows-[auto,4fr,auto] justify-center overflow-hidden bg-white py-12 text-white"
+      className="carousel relative grid h-screen grid-rows-[auto,4fr,auto] justify-center overflow-hidden bg-[#003F49] py-12 text-white"
     >
-      <div className="background pointer-events-none absolute inset-0 bg-[#710523] opacity-50" />
+      <div className="background pointer-events-none absolute inset-0 bg-[#005461] opacity-75" />
 
-      <WavyCircles className="absolute left-1/2 top-1/2 h-[120vmin] -translate-x-1/2 -translate-y-1/2 text-[#710523]" />
+      <WavyCircles className="absolute left-1/2 top-1/2 h-[120vmin] -translate-x-1/2 -translate-y-1/2 text-[#005461]" />
 
       <h2 dir="rtl" className="relative text-5xl font-bold text-center">
         <PrismicText field={slice.primary.heading} />
@@ -131,7 +131,7 @@ const Carousel = ({ slice }: CarouselProps): JSX.Element => {
         <div className="text-4xl font-medium text-wrapper">
           <p>{FLAVORS[currentFlavorIndex].name}</p>
         </div>
-        <div className="mt-2 text-2xl font-normal opacity-90">
+        <div className="mt-2 text-2xl font-normal opacity-100">
           <a dir="rtl" className="underline" href={destination}><PrismicRichText field={slice.primary.price_copy} /></a>
         </div>
       </div>
