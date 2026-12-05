@@ -6,10 +6,12 @@ import {
   PrismicText,
   SliceComponentProps,
 } from "@prismicio/react";
-import { Center, Environment, View } from "@react-three/drei";
+import { Environment, View, Float, useGLTF } from "@react-three/drei";
 import { JSX, useRef, useState } from "react";
 import clsx from "clsx";
-import { Group } from "three";
+import { Group, Mesh, MeshStandardMaterial } from "three";
+
+import { Suspense, useLayoutEffect } from "react";
 import gsap from "gsap";
 
 import FloatingCan from "@/components/FloatingCan";
@@ -103,14 +105,11 @@ const Carousel = ({ slice }: CarouselProps): JSX.Element => {
         />
         {/* Can */}
         <View className="aspect-square h-[70vmin] min-h-40">
-          <Center position={[0, 0, 1.5]}>
-            <FloatingCan
-              ref={sodaCanRef}
-              floatIntensity={0.3}
-              rotationIntensity={1}
-              flavor={FLAVORS[currentFlavorIndex].flavor}
-            />
-          </Center>
+          <group position={[0,0,1.5]} ref={sodaCanRef}>
+            <Suspense fallback={null}>
+              <Place index={currentFlavorIndex} />
+            </Suspense>
+          </group>
 
           <Environment
             files="/hdr/lobby.hdr"
@@ -163,3 +162,38 @@ function ArrowButton({
   );
 }
 import { destination } from "./hail-copy";
+
+const places: Record<number,string> = {0:"/mountain.glb",3:"/dunes.glb",4:"/house.glb"};
+if (typeof window !== "undefined") Object.values(places).forEach(url=>useGLTF.preload(url));
+
+function Place({index}:{index:number}) {
+  return places[index] ? <Landmark url={places[index]} /> :
+    <FloatingCan floatIntensity={0.3} rotationIntensity={1} flavor={FLAVORS[index].flavor}/>;
+}
+
+function Landmark({url}:{url:string}) {
+  const {nodes} = useGLTF(url);
+  const source = nodes.geometry_0 as Mesh;
+  const surface = source.material as MeshStandardMaterial;
+  const house = url === "/house.glb";
+  const fit = useRef<Group>(null);
+  useLayoutEffect(()=>{
+    const view = document.querySelector(".carousel .aspect-square");
+    if (!view) return;
+    const resize = () => {
+      const aspect = view.clientWidth / Math.max(1,view.clientHeight);
+      fit.current?.scale.setScalar((house ? 1.48 : 1.32)*Math.min(1,aspect));
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(view);
+    return () => observer.disconnect();
+  },[house]);
+  return <group ref={fit}>
+    <Float speed={1.5} floatIntensity={0.3} rotationIntensity={0.45}>
+      <mesh geometry={source.geometry} rotation={[house ? 0.14 : 0.48, house ? -0.24 : 0.25,0]}>
+        <meshBasicMaterial map={surface.map} toneMapped={false}/>
+      </mesh>
+    </Float>
+  </group>;
+}
