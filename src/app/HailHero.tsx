@@ -116,7 +116,7 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
       {isDesktop && (
         <View className="sticky top-0 z-50 pointer-events-none hero-scene -mt-[100vh] hidden h-screen w-screen md:block">
           <Scene />
-          <Bubbles count={300} speed={2} repeat={true} />
+          <Bubbles opacity={0.18} count={300} speed={2} repeat={true} />
         </View>
       )}
 
