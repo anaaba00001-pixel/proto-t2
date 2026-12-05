@@ -4,7 +4,7 @@ export const copy = {
  hero: {
   heading:text("وين دربك؟"), subheading:text("وراء الجبل وش فيه؟"),
   body:text("شِعب هادئ، أو مطلّ على حائل؟"),
-  button_link:{link_type:"Web",url:destination}, button_text:"افتح خريطة حائل",
+  button_text:"حرّك إلى الأسفل",
   second_heading:text("تخيّل أول خطوة"),
   second_body:text("لو طلعت مع أول ضوء، تفضّل تمشي بين صخور أجا أو تترك أول أثر على رمل النفود؟")
  },

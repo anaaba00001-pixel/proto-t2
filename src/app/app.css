@@ -85,3 +85,22 @@ body > footer .circle-text {
   display:block; align-content:center; line-height:1.18;
 }
 body > footer .circle-text::before { margin:0 auto .18em; }
+
+.hail-sky { position:relative; }
+.hail-sky::before,.hail-sky::after {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  width:min(38vw,540px); aspect-ratio:3;
+  background:
+    radial-gradient(ellipse 23% 48% at 43% 51%,white 82%,transparent 98%),
+    radial-gradient(ellipse 18% 34% at 66% 62%,white 82%,transparent 98%),
+    radial-gradient(ellipse 20% 27% at 23% 69%,white 79%,transparent 98%),
+    radial-gradient(ellipse 49% 21% at 50% 78%,white 75%,transparent 99%);
+  filter:blur(3px) drop-shadow(0 9px 14px #00546126);
+}
+.hero {position:relative; background-image:linear-gradient(180deg,#a9e0e4 0%,#e1f4f3 32%,transparent 52%)}
+.hail-sky::before {left:calc(50% - 49vw);top:12%;z-index:0}
+.hail-sky::after {right:calc(50% - 49vw);top:24%;z-index:0;transform:scaleX(-1)}
+.hail-sky > .grid {position:relative}
+.hero .hero-button {z-index:60}
+@media(max-width:767px){.hail-sky::after{top:30%}}
+.hail-sky > .grid { z-index:35 }

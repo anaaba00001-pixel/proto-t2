@@ -12,7 +12,7 @@ import { View } from "@react-three/drei";
 import { Bounded } from "@/components/Bounded";
 
 
-import Button from "@/components/Button";
+
 import Scene from "@/slices/Hero/Scene";
 import { Bubbles } from "@/slices/Hero/Bubbles";
 import { useStore } from "@/hooks/useStore";
@@ -121,7 +121,7 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
       )}
 
       <div className="grid">
-        <div className="grid h-screen place-items-center">
+        <div className="hail-sky grid h-screen place-items-center">
           <div dir="rtl" className="grid text-center auto-rows-min place-items-center">
             {!isDesktop && <View className="mobile-pack"><ambientLight intensity={2}/><directionalLight position={[3,4,5]} intensity={2}/><group rotation={[0,-0.24,-0.12]}><SodaCan scale={2.95}/></group></View>}
             <h1 style={{fontSize:"min(18vw, 16vh, 10rem)",lineHeight:1.15}} className="hero-header lg:text-[13rem] text-7xl font-black uppercase leading-[.8] text-[#005461] md:text-[9rem]">
@@ -140,14 +140,18 @@ const Hero = ({ slice }: HeroProps): JSX.Element => {
               <PrismicRichText field={slice.primary.body} />
             </div>
 
-            <Button
-              buttonLink={slice.primary.button_link}
-              buttonText={slice.primary.button_text}
-              classname="mt-6 hero-button"
-            />
+            <a href="#first-step" className="mt-6 hero-button relative z-50 rounded-xl px-5 py-4 text-xl font-bold md:text-2xl"
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById("first-step")?.scrollIntoView({
+                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+                });
+              }}>
+              {slice.primary.button_text}<span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
-        <div className="grid text-side relative z-[80] h-screen items-center gap-4 md:grid-cols-2">
+        <div id="first-step" className="grid text-side relative z-[80] h-screen items-center gap-4 md:grid-cols-2">
           {!isDesktop && <View className="h-[35vh] w-full md:hidden"><ambientLight intensity={2}/><directionalLight position={[3,4,5]} intensity={2}/><SodaCan scale={3}/></View>}
 
           <div dir="rtl">

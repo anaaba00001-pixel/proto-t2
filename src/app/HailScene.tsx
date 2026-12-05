@@ -103,7 +103,7 @@ export default function Scene({ sentence, flavor }: SkyDiveProps) {
 
         scrollTl
             .to("body", {
-                backgroundColor: "#B2E5E3",
+                backgroundColor: "#77C7D0",
                 overwrite: "auto",
                 duration: 0.1,
             })
@@ -149,9 +149,9 @@ export default function Scene({ sentence, flavor }: SkyDiveProps) {
             </group>
 
             {/* Clouds */}
-            <Clouds ref={cloudsRef}>
-                <Cloud ref={cloud1Ref} bounds={[10, 10, 2]} />
-                <Cloud ref={cloud2Ref} bounds={[10, 10, 2]} />
+            <Clouds material={THREE.MeshBasicMaterial} ref={cloudsRef}>
+                <Cloud ref={cloud1Ref} color="white" bounds={[9, 9, 2]} />
+                <Cloud ref={cloud2Ref} color="white" bounds={[9, 9, 2]} />
             </Clouds>
 
             {/* Text */}
