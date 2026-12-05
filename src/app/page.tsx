@@ -1,29 +1,25 @@
-import { type Metadata } from "next";
-
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
+import Alternating from "@/slices/AlternatingText";
+import Hero from "./HailHero";
+import Dive from "./HailDive";
+import Carousel from "./HailCarousel";
+import {copy,destination} from "./hail-copy";
 
-import { createClient } from "@/prismicio";
-import { components } from "@/slices";
+export const metadata = {
+ title:"مسارات حائل | وين دربك؟",
+ description:"من جبال أجا إلى رمال النفود، اكتشف وجهتك القادمة على خريطة مسارات حائل."
+};
 
-export default async function Home() {
-  const client = createClient();
-  const home = await client.getByUID("page", "home");
-
-  // <SliceZone> renders the page's slices.
-  return <SliceZone slices={home.data.slices} components={components} />;
+function Closing(){
+ return <section dir="rtl" className="min-h-screen grid place-items-center bg-[#FE6334] text-[#FEE832] text-center">
+  <h2 className="font-black" style={{lineHeight:1.25,fontSize:"24vw"}}>
+   دربك<div style={{fontSize:"13vw"}}>يبدأ من</div><a href={destination} aria-label="افتح خريطة مسارات حائل">هنا</a>
+  </h2>
+ </section>
 }
-
-export async function generateMetadata(): Promise<Metadata> {
-  const client = createClient();
-  const home = await client.getByUID("page", "home");
-
-  return {
-    title: asText(home.data.title),
-    description: home.data.meta_description,
-    openGraph: {
-      title: home.data.meta_title ?? undefined,
-      images: [{ url: home.data.meta_image.url ?? "" }],
-    },
-  };
+const slices = Object.entries(copy).map(([slice_type,primary])=>({
+ slice_type, primary, id:slice_type, variation:"default", version:"initial",items:[],slice_label:null
+}));
+export default function Home(){
+ return <SliceZone slices={slices} components={{hero:Hero,sky_dive:Dive,carousel:Carousel,alternating_text:Alternating,big_text:Closing}}/>;
 }

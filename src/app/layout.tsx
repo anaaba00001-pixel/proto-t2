@@ -4,9 +4,9 @@ import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 
 import "./app.css";
-import Header from '@/components/Header';
+import {destination} from "./hail-copy";
 import ViewCanvas from '@/components/ViewCanvas';
-import Footer from '@/components/Footer';
+
 
 
 const alpino = localFont({
@@ -23,14 +23,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={alpino.variable}>
+    <html lang="ar" className={alpino.variable}>
       <body className='overflow-x-hidden bg-yellow-300'>
-        <Header />
+        <style>{`.alternating-section h2,.alternating-section p{direction:rtl;line-height:1.35} .hero-button{letter-spacing:normal} .text-side-heading{line-height:1.25}`}</style>
+        <header className="flex justify-center py-4 -mb-28"><a dir="rtl" href={destination} className="z-10 h-20 text-sky-800 text-3xl font-black">مسارات حائل</a></header>
         <main>
           {children}
           <ViewCanvas />
         </main>
-        <Footer />
+        <footer className="bg-[#FEE832] text-[#FE6334]">
+          <div className="relative flex justify-center w-full max-w-4xl px-4 py-10 mx-auto">
+           <a dir="rtl" className="text-3xl font-black" href={destination}>مسارات حائل</a>
+           <a dir="rtl" href={destination} className="circle-text absolute right-4 md:right-24 top-0 size-24 md:size-40 -translate-y-16 rounded-full bg-[#FFFCFA] text-[#1A871D] grid place-items-center text-center font-bold md:text-2xl">افتح<br/>الخريطة</a>
+          </div>
+        </footer>
       </body>
       <PrismicPreview repositoryName={repositoryName} />
     </html>
