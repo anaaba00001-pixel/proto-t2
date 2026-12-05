@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-starter-prismic-minimal",
+  "name": "darb-hiking-atlas",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -24,7 +24,7 @@
     "@types/three": "^0.178.1",
     "clsx": "^2.1.1",
     "gsap": "^3.13.0",
-    "next": "15.5.29",
+    "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.178.0",
